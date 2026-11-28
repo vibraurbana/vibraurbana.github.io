@@ -63,6 +63,10 @@ function paginaProducto(d, i, moneda, promoEtiqueta, cat) {
   const { p, colores } = d;
   const principal = colores[0];
   const grande = principal.img || principal.imgs[0] || "";
+  // miniaturas: foto de los otros colores y luego mas fotos del mismo; hasta 4
+  let minis = colores.slice(1).map((c) => c.img || c.imgs[0]).filter(Boolean);
+  minis = minis.concat(principal.imgs.filter((x) => x !== grande));
+  minis = [...new Set(minis)].slice(0, 4);
 
   const guia = p.guia_tallas && typeof p.guia_tallas === "object" && !Array.isArray(p.guia_tallas)
     ? Object.entries(p.guia_tallas).filter(([, m]) => String(m ?? "").trim() !== "").sort((a, b) => parseFloat(a[0]) - parseFloat(b[0])) : [];
@@ -71,6 +75,11 @@ function paginaProducto(d, i, moneda, promoEtiqueta, cat) {
   // etiqueta chica sobre el titulo: la primera etiqueta del producto que no sea la de la promo
   const nombresEtq = (p.etiquetas_ids || []).filter((id) => id !== promoEtiqueta).map((id) => (cat.etiquetas || []).find((e) => e.id === id)).filter(Boolean);
   const etq = nombresEtq[0] ? nombresEtq[0].nombre : "";
+
+  const unico = colores.length === 1;
+  const filas = colores.slice(0, 3).map((c) =>
+    `<div class="fila">${unico ? "" : `<i style="background:${esc(c.hex)}"></i><em>${esc(c.nombre)}</em>`}${c.tallas.map((t) => `<span class="talla">${esc(t.talla)}</span>`).join(" · ")}</div>`).join("")
+    + (colores.length > 3 ? `<div class="caja__med">+${colores.length - 3} colores más</div>` : "");
 
   const msg = `Hola, quiero el modelo ${p.nombre}${p.codigo ? ` (${p.codigo})` : ""} del catálogo de Navidad. ¿Qué tallas tienen?\n${urlPublicaProducto(p.id, p.nombre)}`;
   const wa = construirUrlWhatsApp(numeroWhatsApp(), msg);
@@ -81,19 +90,9 @@ function paginaProducto(d, i, moneda, promoEtiqueta, cat) {
     ? `<img src="${esc(tipo === "m" ? resolverImagenTarjeta(ruta) : resolverImagen(ruta))}" alt="" loading="lazy" decoding="async" onerror="${esc(onerrorImagen(ruta, PLACEHOLDER))}">`
     : `<img src="${PLACEHOLDER}" alt="">`;
 
-  // Una fila por color (foto + nombre + tallas). Se tocan para ver esa foto grande.
-  const filas = colores.slice(0, 3).map((c, k) => {
-    const ruta = c.img || c.imgs[0] || "";
-    return `<button type="button" class="col${k === 0 ? " is-act" : ""}" data-foto="${esc(ruta ? resolverImagen(ruta) : "")}">
-      <span class="col__f">${imgTag(ruta, "m")}</span>
-      <span><span class="col__n"><i style="background:${esc(c.hex)}"></i>${esc(c.nombre)}</span>
-      <span class="col__t">${c.tallas.map((t) => `<span class="talla">${esc(t.talla)}</span>`).join("")}</span></span>
-    </button>`;
-  }).join("");
-  const extraColores = colores.length > 3 ? `<div class="cols__mas">+${colores.length - 3} color(es) más: pregúntanos por WhatsApp</div>` : "";
-
-  // Un solo color: mostrar otras fotos del mismo modelo en una tira
-  const otras = colores.length === 1 ? [...new Set(principal.imgs.filter((x) => x !== grande))].slice(0, 4) : [];
+  const cajaDer = d.antes
+    ? `<div class="caja caja--antes"><span class="antes-t">Antes</span><s>${esc(formatearPrecio(d.antes, moneda))}</s></div>`
+    : `<div class="caja caja--info">${medidas ? `<span class="caja__et">Medidas</span><span class="caja__med">${medidas}</span>` : "Stock real<br>actualizado"}</div>`;
 
   return `<div class="pg"><div class="pg__in">
     ${marcaHtml()}
@@ -101,13 +100,13 @@ function paginaProducto(d, i, moneda, promoEtiqueta, cat) {
       <div class="cab__t">${etq ? `<span class="etq">${esc(etq)}</span>` : ""}<h2 class="titulo${String(p.nombre).length > 16 ? " largo" : ""}">${tituloHtml(p.nombre)}</h2></div>
       ${d.antes ? `<div class="sello">${GORRO}OFERTA${pct >= 5 ? `<small>-${pct}%</small>` : ""}</div>` : ""}
     </div>
-    <div class="foto" data-foto-grande>${imgTag(grande, "g")}</div>
-    ${otras.length ? `<div class="minis">${otras.map((m) => `<div>${imgTag(m, "m")}</div>`).join("")}</div>` : ""}
-    <div class="cols"><div class="cols__et"><img src="assets/icons/ui/calzado.svg" alt="">${colores.length > 1 ? "Colores y tallas" : "Tallas disponibles"}</div>${filas}${extraColores}${medidas ? `<div class="cols__med">Medidas: ${medidas}</div>` : ""}</div>
-    <div class="precio-fila">
-      ${d.antes ? `<div class="antes"><span>Antes</span><s>${esc(formatearPrecio(d.antes, moneda))}</s></div>` : ""}
-      <div class="precio"><span><small>Bs</small>${esc(monto)}</span></div>
+    <div class="foto">${imgTag(grande, "g")}</div>
+    ${minis.length ? `<div class="minis">${minis.map((m) => `<div>${imgTag(m, "m")}</div>`).join("")}</div>` : ""}
+    <div class="datos">
+      <div class="caja"><span class="caja__et"><img src="assets/icons/ui/calzado.svg" alt="">Tallas</span>${filas}${d.antes && medidas ? `<span class="caja__med">${medidas}</span>` : ""}</div>
+      ${cajaDer}
     </div>
+    <div class="precio"><span><small>Bs</small>${esc(monto)}</span></div>
     <a class="pedir" href="${esc(wa)}" target="_blank" rel="noopener" data-pedir="${esc(p.id)}"><img src="assets/icons/color/whatsapp.svg" alt="">Pedir por WhatsApp</a>
   </div></div>`;
 }
@@ -202,14 +201,10 @@ async function iniciar() {
 
   const libro = $("nvLibro");
   libro.innerHTML = paginas.join("");
-  // La pagina aprovecha TODO el alto libre de la pantalla (sin franjas vacias arriba y abajo).
-  const movil = innerWidth < 700;
-  const libreAlto = Math.max(420, innerHeight - (document.querySelector(".nv-top")?.offsetHeight || 36) - (movil ? 2 : 64));
-  const ratio = movil ? Math.min(0.62, Math.max(0.44, innerWidth / libreAlto)) : 0.6;   // ancho / alto de cada pagina
-  const anchoMax = movil ? innerWidth : Math.round(libreAlto * ratio);
+  const alto = Math.max(405, Math.min(720, innerHeight - 120));   // paginas 2:3, sin pasarse de la pantalla
   const pf = new St.PageFlip(libro, {
-    width: 400, height: Math.round(400 / ratio), size: "stretch", minWidth: 250, maxWidth: anchoMax, minHeight: Math.round(250 / ratio), maxHeight: Math.round(anchoMax / ratio),
-    showCover: true, maxShadowOpacity: 0.45, flippingTime: 650, mobileScrollSupport: false, usePortrait: true, autoSize: true,
+    width: 400, height: 600, size: "stretch", minWidth: 270, maxWidth: Math.round(alto * 2 / 3), minHeight: 405, maxHeight: alto,
+    showCover: true, maxShadowOpacity: 0.45, flippingTime: 650, mobileScrollSupport: true, usePortrait: true, autoSize: true,
   });
   pf.loadFromHTML(libro.querySelectorAll(".pg"));
 
@@ -224,15 +219,6 @@ async function iniciar() {
   $("nvAnt").addEventListener("click", () => pf.flipPrev());
   $("nvSig").addEventListener("click", () => pf.flipNext());
   document.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") pf.flipNext(); if (e.key === "ArrowLeft") pf.flipPrev(); });
-  // Tocar un color: su foto pasa a la foto grande
-  libro.addEventListener("click", (e) => {
-    const c = e.target.closest(".col");
-    if (!c || !c.dataset.foto) return;
-    const pg = c.closest(".pg");
-    const img = pg.querySelector("[data-foto-grande] img");
-    if (img) { img.removeAttribute("onerror"); img.src = c.dataset.foto; }
-    pg.querySelectorAll(".col").forEach((x) => x.classList.toggle("is-act", x === c));
-  });
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-pedir]");
     if (a) track("navidad_pedir", { producto_id: a.dataset.pedir });

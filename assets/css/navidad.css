@@ -1,10 +1,10 @@
 /* Catalogo de Navidad (libro). El tamano de todo lo que hay dentro de una pagina usa "cqw"
    (1cqw = 1% del ancho de la pagina) para que se escale solo en celular y en computador. */
 .nv { margin: 0; min-height: 100vh; background: #04150e; color: #fff; font-family: var(--font-body); display: flex; flex-direction: column; }
-.nv-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 12px; font-size: .8rem; }
+.nv-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; font-size: .82rem; }
 .nv-top a { color: #ffd966; text-decoration: none; font-weight: 600; }
 .nv-top__cont { color: #cfd8d3; font-variant-numeric: tabular-nums; }
-.nv-escena { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; padding: 0; min-height: 0; }
+.nv-escena { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; padding: 4px 0; min-height: 0; }
 .nv-libro { margin: 0 auto; }
 .nv-cargando { position: absolute; color: #cfd8d3; }
 .nv-ayuda { text-align: center; color: #9fb3aa; font-size: .78rem; margin: 2px 14px 12px; }
@@ -37,8 +37,7 @@
 @keyframes nvTitila { from { opacity: .15; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .pg::before, .pg::after { animation: none; opacity: .6; } }
 
-.pg__in { position: absolute; inset: 0; padding: 3.5cqw 6cqw 4.5cqw; display: flex; flex-direction: column; justify-content: space-between; gap: 1.4cqw; z-index: 2; }
-.centro { justify-content: center; }
+.pg__in { position: absolute; inset: 0; padding: 4cqw 7cqw 5cqw; display: flex; flex-direction: column; gap: 1.8cqw; z-index: 2; }
 
 /* Encabezado */
 .marca { display: flex; align-items: center; gap: 2.4cqw; flex: none; }
@@ -59,36 +58,35 @@
 .sello small { display: block; font-size: 3.4cqw; margin-top: .6cqw; color: #ffe27a; }
 .sello svg { position: absolute; top: -6.4cqw; right: -3cqw; width: 11cqw; height: 9cqw; }
 
-/* Foto principal: la mayoria de las fotos son 4:3, asi que se muestra a todo el ancho en 4:3 (se achica solo si falta alto) */
-.foto { position: relative; flex: 0 1 auto; width: 100%; aspect-ratio: 4 / 3; min-height: 0; background: #f4f5f7; border: .7cqw solid #ffd200; border-radius: 3cqw; overflow: hidden; box-shadow: 0 1cqw 2.5cqw rgba(0,0,0,.45); align-self: center; }
+/* Fotos */
+.foto { position: relative; flex: 1; min-height: 0; background: #f4f5f7; border: .7cqw solid #ffd200; border-radius: 3cqw; overflow: hidden; box-shadow: 0 1cqw 2.5cqw rgba(0,0,0,.45); }
 .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
-.minis { display: flex; gap: 1.8cqw; justify-content: center; flex: none; height: 15cqw; }
+.minis { display: flex; gap: 1.8cqw; justify-content: center; flex: none; height: 17cqw; }
 .minis div { position: relative; flex: 1; max-width: 21cqw; background: #f4f5f7; border: .5cqw solid #ffd200; border-radius: 2cqw; overflow: hidden; }
 .minis img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* Colores y tallas: una fila por color, con su foto (se toca para verla grande), su nombre y sus tallas */
-.cols { flex: none; background: rgba(0,0,0,.74); border: .5cqw solid #ffd200; border-radius: 3cqw; padding: 2cqw 3cqw 2.2cqw; }
-.cols__et { display: flex; align-items: center; gap: 1.6cqw; font-weight: 800; font-size: 3.4cqw; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 1.2cqw; }
-.cols__et img { width: 4.6cqw; height: 4.6cqw; filter: brightness(0) invert(1); }
-.col { display: grid; grid-template-columns: 12.5cqw 1fr; gap: 2.4cqw; align-items: center; width: 100%; background: none; border: 0; padding: 0; margin: 0 0 1.4cqw; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.col:last-of-type { margin-bottom: 0; }
-.col__f { position: relative; width: 12.5cqw; height: 12.5cqw; border: .5cqw solid #ffd200; border-radius: 2cqw; overflow: hidden; background: #f4f5f7; }
-.col__f img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.col.is-act .col__f { border-color: #fff; box-shadow: 0 0 0 .6cqw #ffd200; }
-.col__n { display: flex; align-items: center; gap: 1.6cqw; font-weight: 800; font-size: 3.7cqw; line-height: 1.1; text-transform: uppercase; letter-spacing: .02em; }
-.col__n i { width: 4cqw; height: 4cqw; border-radius: 50%; border: .4cqw solid #fff; flex: none; }
-.col__t { display: flex; flex-wrap: wrap; gap: 1.2cqw; margin-top: 1cqw; }
-.talla { display: inline-block; min-width: 7.6cqw; text-align: center; color: #ffd200; background: rgba(255,210,0,.12); border: .4cqw solid #ffd200; border-radius: 1.6cqw; padding: .5cqw 1.4cqw; font-family: var(--font-display); font-weight: 800; font-size: 4.2cqw; line-height: 1.15; }
-.cols__mas, .cols__med { font-size: 2.9cqw; opacity: .92; margin-top: 1.2cqw; }
+/* Cuadros de datos */
+.datos { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2cqw; flex: none; }
+.caja { background: rgba(0,0,0,.72); border: .5cqw solid #ffd200; border-radius: 3cqw; padding: 2cqw 3cqw; display: flex; flex-direction: column; justify-content: center; min-height: 15cqw; }
+.caja__et { display: flex; align-items: center; gap: 1.6cqw; font-weight: 800; font-size: 3.6cqw; letter-spacing: .04em; text-transform: uppercase; }
+.caja__et img { width: 5cqw; height: 5cqw; filter: brightness(0) invert(1); }
+.fila { display: flex; align-items: center; flex-wrap: wrap; gap: 1.2cqw; margin-top: .8cqw; font-size: 3.2cqw; }
+.fila i { width: 3cqw; height: 3cqw; border-radius: 50%; border: .3cqw solid #fff; flex: none; }
+.fila em { font-style: normal; font-weight: 700; }
+.talla { color: #ffd200; font-family: var(--font-display); font-weight: 800; font-size: 5cqw; line-height: 1; }
+.fila .talla { font-size: 4.2cqw; }
+.talla--pocas::after { content: "·"; }
+.caja__med { font-size: 2.6cqw; opacity: .9; margin-top: .8cqw; }
+.caja--antes { text-align: center; align-items: center; }
+.caja--antes .antes-t { font-family: var(--font-display); font-weight: 800; font-size: 4.2cqw; }
+.caja--antes s { font-family: var(--font-display); font-weight: 800; font-size: 8cqw; text-decoration-color: #e11d2e; text-decoration-thickness: .7cqw; }
+.caja--info { text-align: center; align-items: center; font-weight: 700; font-size: 3.4cqw; line-height: 1.3; }
 
-/* Precio (con el "antes" a un lado) y boton */
-.precio-fila { display: flex; align-items: center; justify-content: center; gap: 3cqw; flex: none; }
-.antes { background: rgba(0,0,0,.74); border: .5cqw solid #ffd200; border-radius: 2.6cqw; padding: 1.2cqw 3cqw; text-align: center; line-height: 1.05; }
-.antes span { display: block; font-family: var(--font-display); font-weight: 800; font-size: 3.2cqw; }
-.antes s { font-family: var(--font-display); font-weight: 800; font-size: 6.4cqw; text-decoration-color: #e11d2e; text-decoration-thickness: .6cqw; }
-.precio { flex: none; background: #ffd200; color: #111; transform: skewX(-12deg); padding: 1.2cqw 9cqw 1.2cqw 8cqw; box-shadow: 0 1cqw 2.5cqw rgba(0,0,0,.5); clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
-.precio span { display: block; transform: skewX(12deg); font-family: var(--font-display); font-weight: 800; font-size: 12cqw; line-height: 1.1; white-space: nowrap; }
-.precio span small { font-size: 7.4cqw; margin-right: 1.2cqw; }
+/* Precio y boton */
+.precio { align-self: center; flex: none; background: #ffd200; color: #111; transform: skewX(-12deg); padding: 1.4cqw 12cqw 1.4cqw 11cqw; box-shadow: 0 1cqw 2.5cqw rgba(0,0,0,.5);
+  clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
+.precio span { display: block; transform: skewX(12deg); font-family: var(--font-display); font-weight: 800; font-size: 13cqw; line-height: 1.1; white-space: nowrap; }
+.precio span small { font-size: 8cqw; margin-right: 1.4cqw; }
 .pedir { flex: none; display: flex; align-items: center; justify-content: center; gap: 2.4cqw; background: linear-gradient(#22c55e, #15803d); color: #fff; text-decoration: none; border: .5cqw solid #b6f5c9; border-radius: 99px;
   font-weight: 800; font-size: 5cqw; padding: 2.2cqw 4cqw; box-shadow: 0 1cqw 2.4cqw rgba(0,0,0,.5); }
 .pedir img { width: 7cqw; height: 7cqw; }
@@ -112,9 +110,3 @@
 .btn-pg--wa { background: linear-gradient(#22c55e, #15803d); color: #fff; }
 .redes { display: flex; flex-wrap: wrap; gap: 1.8cqw; justify-content: center; }
 .redes a { color: #fff; text-decoration: none; background: rgba(0,0,0,.7); border: .4cqw solid rgba(255,210,0,.8); border-radius: 99px; padding: 1.6cqw 3.4cqw; font-size: 3.3cqw; font-weight: 700; }
-
-@media (max-width: 699px) { .nv-ayuda { display: none; } }
-
-/* La libreria del libro solo deja pasar el toque si el objetivo es el <a>/<button> mismo:
-   los hijos (icono, texto, foto) no reciben el toque, lo recibe el boton. */
-.col *, .pedir *, .btn-pg *, .redes a * { pointer-events: none; }
