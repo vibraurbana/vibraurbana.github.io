@@ -11,18 +11,20 @@
 /* Navegacion del flipbook: solo chevron, sin boton circular amarillo.
    Discreta sobre la pagina y mas visible al interactuar. */
 .nv-flecha { position: absolute; top: 50%; transform: translateY(-50%); z-index: 25;
-  width: 30px; height: 54px; border: 0; border-radius: 0; background: transparent;
-  color: rgba(255,255,255,.62); font-size: 2.35rem; font-weight: 500; line-height: 1;
-  padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center;
-  box-shadow: none; opacity: .72; text-shadow: 0 1px 5px rgba(0,0,0,.72);
+  width: 48px; height: 76px; border: 0; border-radius: 0;
+  background: rgba(0,0,0,.16); color: rgba(255,255,255,.88);
+  font-size: 3.1rem; font-weight: 500; line-height: 1; padding: 0;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  box-shadow: none; opacity: .92; text-shadow: 0 2px 8px rgba(0,0,0,.9);
   transition: opacity .18s ease, color .18s ease, background-color .18s ease; }
-.nv-flecha:hover { color: rgba(255,255,255,.96); opacity: 1; background: rgba(0,0,0,.10); }
-.nv-flecha:focus-visible { color: #fff; opacity: 1; outline: 1px solid rgba(255,255,255,.55); outline-offset: -2px; }
+.nv-flecha:hover { color: #fff; opacity: 1; background: rgba(0,0,0,.28); }
+.nv-flecha:focus-visible { color: #fff; opacity: 1; outline: 1px solid rgba(255,255,255,.65); outline-offset: -2px; }
 .nv-flecha[hidden] { display: none; }
-.nv-flecha--ant { left: 2px; } .nv-flecha--sig { right: 2px; }
+.nv-flecha--ant { left: 0; } .nv-flecha--sig { right: 0; }
 @media (max-width: 699px) {
-  .nv-flecha { width: 24px; height: 46px; font-size: 2rem; color: rgba(255,255,255,.58); opacity: .68; }
-  .nv-flecha:hover { background: transparent; }
+  .nv-flecha { width: 44px; height: 74px; font-size: 3.25rem; color: rgba(255,255,255,.92);
+    opacity: .96; background: rgba(0,0,0,.20); text-shadow: 0 2px 9px rgba(0,0,0,.95); }
+  .nv-flecha:hover { background: rgba(0,0,0,.28); }
 }
 @media (prefers-reduced-motion: reduce) { .nv-flecha { transition: none; } }
 
