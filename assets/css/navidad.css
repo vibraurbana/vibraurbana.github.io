@@ -1,10 +1,10 @@
 /* Catalogo de Navidad (libro). El tamano de todo lo que hay dentro de una pagina usa "cqw"
    (1cqw = 1% del ancho de la pagina) para que se escale solo en celular y en computador. */
 .nv { margin: 0; min-height: 100vh; background: #04150e; color: #fff; font-family: var(--font-body); display: flex; flex-direction: column; }
-.nv-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; font-size: .82rem; }
+.nv-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 12px; font-size: .8rem; }
 .nv-top a { color: #ffd966; text-decoration: none; font-weight: 600; }
 .nv-top__cont { color: #cfd8d3; font-variant-numeric: tabular-nums; }
-.nv-escena { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; padding: 4px 0; min-height: 0; }
+.nv-escena { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; padding: 0; min-height: 0; }
 .nv-libro { margin: 0 auto; }
 .nv-cargando { position: absolute; color: #cfd8d3; }
 .nv-ayuda { text-align: center; color: #9fb3aa; font-size: .78rem; margin: 2px 14px 12px; }
@@ -37,7 +37,8 @@
 @keyframes nvTitila { from { opacity: .15; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .pg::before, .pg::after { animation: none; opacity: .6; } }
 
-.pg__in { position: absolute; inset: 0; padding: 4cqw 7cqw 5cqw; display: flex; flex-direction: column; gap: 1.8cqw; z-index: 2; }
+.pg__in { position: absolute; inset: 0; padding: 3.5cqw 6cqw 4.5cqw; display: flex; flex-direction: column; justify-content: space-between; gap: 1.4cqw; z-index: 2; }
+.centro { justify-content: center; }
 
 /* Encabezado */
 .marca { display: flex; align-items: center; gap: 2.4cqw; flex: none; }
@@ -58,10 +59,10 @@
 .sello small { display: block; font-size: 3.4cqw; margin-top: .6cqw; color: #ffe27a; }
 .sello svg { position: absolute; top: -6.4cqw; right: -3cqw; width: 11cqw; height: 9cqw; }
 
-/* Fotos */
-.foto { position: relative; flex: 1; min-height: 0; background: #f4f5f7; border: .7cqw solid #ffd200; border-radius: 3cqw; overflow: hidden; box-shadow: 0 1cqw 2.5cqw rgba(0,0,0,.45); }
+/* Foto principal: a todo el ancho y en 4:3 (la mayoria de las fotos); se achica sola solo si falta alto */
+.foto { position: relative; flex: 0 1 auto; width: 100%; aspect-ratio: 4 / 3; min-height: 0; background: #f4f5f7; border: .7cqw solid #ffd200; border-radius: 3cqw; overflow: hidden; box-shadow: 0 1cqw 2.5cqw rgba(0,0,0,.45); align-self: center; }
 .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
-.minis { display: flex; gap: 1.8cqw; justify-content: center; flex: none; height: 17cqw; }
+.minis { display: flex; gap: 1.8cqw; justify-content: center; flex: none; height: 15cqw; }
 .minis div { position: relative; flex: 1; max-width: 21cqw; background: #f4f5f7; border: .5cqw solid #ffd200; border-radius: 2cqw; overflow: hidden; }
 .minis img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -110,3 +111,7 @@
 .btn-pg--wa { background: linear-gradient(#22c55e, #15803d); color: #fff; }
 .redes { display: flex; flex-wrap: wrap; gap: 1.8cqw; justify-content: center; }
 .redes a { color: #fff; text-decoration: none; background: rgba(0,0,0,.7); border: .4cqw solid rgba(255,210,0,.8); border-radius: 99px; padding: 1.6cqw 3.4cqw; font-size: 3.3cqw; font-weight: 700; }
+
+@media (max-width: 699px) { .nv-ayuda { display: none; } }
+/* La libreria del libro solo deja pasar el toque si el objetivo es el <a>/<button> mismo */
+.pedir *, .btn-pg *, .redes a * { pointer-events: none; }

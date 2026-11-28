@@ -201,10 +201,14 @@ async function iniciar() {
 
   const libro = $("nvLibro");
   libro.innerHTML = paginas.join("");
-  const alto = Math.max(405, Math.min(720, innerHeight - 120));   // paginas 2:3, sin pasarse de la pantalla
+  // La pagina aprovecha TODO el alto libre de la pantalla (sin franjas vacias arriba y abajo).
+  const movil = innerWidth < 700;
+  const libreAlto = Math.max(420, innerHeight - (document.querySelector(".nv-top")?.offsetHeight || 36) - (movil ? 2 : 64));
+  const ratio = movil ? Math.min(0.62, Math.max(0.44, innerWidth / libreAlto)) : 0.6;   // ancho / alto de cada pagina
+  const anchoMax = movil ? innerWidth : Math.round(libreAlto * ratio);
   const pf = new St.PageFlip(libro, {
-    width: 400, height: 600, size: "stretch", minWidth: 270, maxWidth: Math.round(alto * 2 / 3), minHeight: 405, maxHeight: alto,
-    showCover: true, maxShadowOpacity: 0.45, flippingTime: 650, mobileScrollSupport: true, usePortrait: true, autoSize: true,
+    width: 400, height: Math.round(400 / ratio), size: "stretch", minWidth: 250, maxWidth: anchoMax, minHeight: Math.round(250 / ratio), maxHeight: Math.round(anchoMax / ratio),
+    showCover: true, maxShadowOpacity: 0.45, flippingTime: 650, mobileScrollSupport: false, usePortrait: true, autoSize: true,
   });
   pf.loadFromHTML(libro.querySelectorAll(".pg"));
 
